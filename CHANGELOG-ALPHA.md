@@ -502,6 +502,12 @@ needs a stencil buffer as well (`gl={{ stencil: true }}`).
 
 ### Bug Fixes
 
+#### Ignore late results for superseded material selections
+
+A delayed material dependency for an older selected variant can no longer overwrite the newer material.
+
+**Files changed:** `src/core/Loaders/useVariants/useVariants.tsx`, `test/browser/UseVariants.test.tsx`
+
 #### `Outlines` from the root entry is the WebGPU implementation (#2803, #2818)
 
 The root and `/experimental` entries exported the GLSL `Outlines`, a `ShaderMaterial` that the

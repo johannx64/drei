@@ -23,7 +23,7 @@ export const useVariants = (model: GLTF, inVariant?: string) => {
 
   // use the parser to apply the variant to the model
   const applyVariant = useCallback(
-    (variantIndex: number) => {
+    (variantIndex: number, isCurrent: () => boolean) => {
       model.scene.traverse(async (object) => {
         if (!('isMesh' in object) || !object.userData.gltfExtensions) return
         const meshObject = object as Mesh
@@ -37,7 +37,9 @@ export const useVariants = (model: GLTF, inVariant?: string) => {
         const mapping = meshVariantDef.mappings.find((mapping) => mapping.variants.includes(variantIndex))
 
         if (mapping) {
-          meshObject.material = await model.parser.getDependency('material', mapping.material)
+          const material = await model.parser.getDependency('material', mapping.material)
+          if (!isCurrent()) return
+          meshObject.material = material
           model.parser.assignFinalMaterial(meshObject)
         } else meshObject.material = meshObject.userData.originalMaterial
         // mark the material for update
@@ -63,7 +65,11 @@ export const useVariants = (model: GLTF, inVariant?: string) => {
   useEffect(() => {
     if (!variants) return
     const variantIndex = variants.findIndex((v) => v.name === activeVariant)
-    applyVariant(variantIndex > -1 ? variantIndex : 0)
+    let current = true
+    applyVariant(variantIndex > -1 ? variantIndex : 0, () => current)
+    return () => {
+      current = false
+    }
   }, [variants, activeVariant, applyVariant])
 
   // take in variant as an option and set it accordingly
