@@ -159,11 +159,15 @@ export const Instances: ForwardRefComponent<InstancesProps, THREE.InstancedMesh>
   React.useImperativeHandle(ref, () => parentRef.current, [])
   const [instances, setInstances] = React.useState<React.RefObject<PositionMesh>[]>([])
   const boundsDirty = React.useRef(true)
-  const [[matrices, colors]] = React.useState(() => {
+  const [matrices, colors] = React.useMemo(() => {
     const mArray = new Float32Array(limit * 16)
     for (let i = 0; i < limit; i++) tempMatrix.identity().toArray(mArray, i * 16)
     return [mArray, new Float32Array([...new Array(limit * 3)].map(() => 1))]
-  })
+  }, [limit])
+
+  React.useLayoutEffect(() => {
+    boundsDirty.current = true
+  }, [limit, range])
 
   React.useEffect(() => {
     // We might be a frame too late? 🤷‍♂️
@@ -185,7 +189,7 @@ export const Instances: ForwardRefComponent<InstancesProps, THREE.InstancedMesh>
       setUpdateRange(parentRef.current.instanceMatrix, { start: 0, count: count * 16 })
       setUpdateRange(parentRef.current.instanceColor, { start: 0, count: count * 3 })
 
-      for (let i = 0; i < instances.length; i++) {
+      for (let i = 0; i < Math.min(instances.length, limit); i++) {
         const instance = instances[i].current
         if (!instance) continue
         // Cast to THREE.Group for inherited properties (TS has trouble with #three alias)
