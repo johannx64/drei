@@ -10,8 +10,7 @@ import { WireframeMaterialImpl } from '@webgpu/Materials/WireframeMaterial/Wiref
 import { ConvolutionMaterial } from '@webgpu/Materials/ConvolutionMaterial/ConvolutionMaterial'
 import { CausticsMaterial, CausticsProjectionMaterial } from '@webgpu/Effects/Caustics/Caustics'
 
-// Not wired into `yarn test` yet. Run with a node vitest config that maps the
-// tsconfig aliases (`@webgpu`, `@utils`, `#three` -> three/webgpu).
+// Run with `yarn test:unit:webgpu` using the WebGPU aliases.
 
 /** True when `target` is reachable from `root` through the node graph. */
 function graphContains(root: Node, target: Node) {
