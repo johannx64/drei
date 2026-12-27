@@ -502,6 +502,12 @@ needs a stencil buffer as well (`gl={{ stencil: true }}`).
 
 ### Bug Fixes
 
+#### Restore defaults when position and scale props are removed
+
+Removing explicit transform props resets the decal position and size rather than keeping stale projection values.
+
+**Files changed:** `src/core/Geometry/Decal/Decal.tsx`, `test/browser/Decal.test.tsx`
+
 #### `Outlines` from the root entry is the WebGPU implementation (#2803, #2818)
 
 The root and `/experimental` entries exported the GLSL `Outlines`, a `ShaderMaterial` that the

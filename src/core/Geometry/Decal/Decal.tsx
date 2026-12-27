@@ -94,7 +94,7 @@ export const Decal: ForwardRefComponent<DecalProps, THREE.Mesh> = /* @__PURE__ *
     }
 
     if (parent) {
-      applyProps(state.current, { position, scale })
+      applyProps(state.current, { position: position ?? [0, 0, 0], scale: scale ?? 1 })
 
       // Zero out the parents matrix world for this operation
       const matrixWorld = parent.matrixWorld.clone()
