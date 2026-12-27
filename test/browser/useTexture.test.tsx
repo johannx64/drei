@@ -81,3 +81,26 @@ test('the record keeps its identity across renders while its entries are unchang
   await expect.poll(() => results.at(-1)!.normalMap).toBe(first.map)
   expect(results.at(-1)).not.toBe(first)
 })
+
+test('a stable onLoad callback receives the newly loaded texture when input changes', async () => {
+  const red = dataUrl('red')
+  const blue = dataUrl('blue')
+  const onLoad = vi.fn()
+  function Textures({ url }: { url: string }) {
+    useTexture(url, onLoad)
+    return null
+  }
+  const render = (url: string) =>
+    root.render(
+      <React.Suspense fallback={null}>
+        <Textures url={url} />
+      </React.Suspense>
+    )
+  render(red)
+  await expect.poll(() => onLoad.mock.calls.length).toBe(1)
+  const original = onLoad.mock.calls[0][0]
+  render(blue)
+  await expect.poll(() => onLoad.mock.calls.length).toBe(2)
+  expect(onLoad.mock.calls[1][0]).not.toBe(original)
+  expect(onLoad.mock.calls[1][0].image.src).toBe(blue)
+})

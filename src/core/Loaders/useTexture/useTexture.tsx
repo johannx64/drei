@@ -56,7 +56,7 @@ export function useTexture<Url extends string[] | string | Record<string, string
 
   useLayoutEffect(() => {
     onLoad?.(mappedTextures)
-  }, [onLoad])
+  }, [onLoad, mappedTextures])
 
   // https://github.com/mrdoob/three.js/issues/22696
   // Upload the texture to the GPU immediately instead of waiting for the first render
