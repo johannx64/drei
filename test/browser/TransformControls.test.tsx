@@ -1,6 +1,8 @@
 import * as React from 'react'
-import { createRoot, extend } from '@react-three/fiber/legacy'
+import { createRoot, extend, flushSync } from '@react-three/fiber/legacy'
 import { BoxGeometry, Group, Mesh, MeshBasicMaterial, PerspectiveCamera, Scene, WebGLRenderer } from 'three'
+import type { OrbitControls as OrbitControlsImpl } from 'three/addons/controls/OrbitControls.js'
+import { OrbitControls } from '../../src/core/Controls/OrbitControls/OrbitControls'
 import type { TransformControls as TransformControlsImpl } from 'three/examples/jsm/controls/TransformControls.js'
 import { afterEach, beforeEach, describe, expect, test } from 'vitest'
 import { TransformControls } from '../../src/core/Gizmos/TransformControls/TransformControls'
@@ -96,4 +98,51 @@ describe('TransformControls (#2337)', () => {
     // The group wrapping the mesh is what the controls move
     expect(mesh.current!.parent!.position.x).toBe(1)
   })
+})
+
+test('the end of a transform drag preserves an already disabled camera control', async () => {
+  const orbit = React.createRef<OrbitControlsImpl>()
+  const transform = React.createRef<TransformControlsImpl>()
+  root.render(
+    <>
+      <OrbitControls ref={orbit} makeDefault enabled={false} />
+      <TransformControls ref={transform}>
+        <mesh>
+          <boxGeometry />
+        </mesh>
+      </TransformControls>
+    </>
+  )
+  await expect.poll(() => transform.current).not.toBeNull()
+  await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+  transform.current!.dispatchEvent({ type: 'dragging-changed', value: true })
+  transform.current!.dispatchEvent({ type: 'dragging-changed', value: false })
+  expect(orbit.current!.enabled).toBe(false)
+})
+
+test('removing an active transform drag restores the previous camera control state', async () => {
+  const orbit = React.createRef<OrbitControlsImpl>()
+  const transform = React.createRef<TransformControlsImpl>()
+  const render = (active: boolean) =>
+    flushSync(() =>
+      root.render(
+        <>
+          <OrbitControls ref={orbit} makeDefault />
+          {active && (
+            <TransformControls ref={transform}>
+              <mesh>
+                <boxGeometry />
+              </mesh>
+            </TransformControls>
+          )}
+        </>
+      )
+    )
+  render(true)
+  await expect.poll(() => transform.current).not.toBeNull()
+  await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+  transform.current!.dispatchEvent({ type: 'dragging-changed', value: true })
+  expect(orbit.current!.enabled).toBe(false)
+  render(false)
+  await expect.poll(() => orbit.current?.enabled).toBe(true)
 })

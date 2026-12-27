@@ -134,9 +134,22 @@ export const TransformControls: ForwardRefComponent<TransformControlsProps, Tran
 
       React.useEffect(() => {
         if (defaultControls) {
-          const callback = (event) => (defaultControls.enabled = !event.value)
+          let previousEnabled: boolean | undefined
+          const restore = () => {
+            if (previousEnabled !== undefined) defaultControls.enabled = previousEnabled
+            previousEnabled = undefined
+          }
+          const callback = (event) => {
+            if (event.value) {
+              previousEnabled ??= defaultControls.enabled
+              defaultControls.enabled = false
+            } else restore()
+          }
           controls.addEventListener('dragging-changed', callback)
-          return () => controls.removeEventListener('dragging-changed', callback)
+          return () => {
+            controls.removeEventListener('dragging-changed', callback)
+            restore()
+          }
         }
       }, [controls, defaultControls])
 
