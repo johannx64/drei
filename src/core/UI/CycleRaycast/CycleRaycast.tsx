@@ -27,6 +27,8 @@ export function CycleRaycast({
   keyCode = 9,
 }: CycleRaycastProps) {
   const cycle = React.useRef(0)
+  const onChangedRef = React.useRef(onChanged)
+  React.useLayoutEffect(() => void (onChangedRef.current = onChanged), [onChanged])
   const setEvents = useThree((state) => state.setEvents)
   const get = useThree((state) => state.get)
   const renderer = useThree((state) => state.renderer)
@@ -38,7 +40,7 @@ export function CycleRaycast({
     const target = portal?.current ?? renderer.domElement.parentNode
 
     // Render custom status
-    const renderStatus = () => target && onChanged && onChanged(hits, Math.round(cycle.current) % hits.length)
+    const renderStatus = () => target && onChangedRef.current?.(hits, Math.round(cycle.current) % hits.length)
 
     // Overwrite the raycasters custom filter (this only exists in r3f)
     setEvents({
