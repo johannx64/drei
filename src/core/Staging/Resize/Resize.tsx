@@ -43,7 +43,7 @@ export const Resize = /* @__PURE__ */ React.forwardRef<THREE.Group, ResizeProps>
       if (height) dimension = h
       if (depth) dimension = d
 
-      outer.current.scale.setScalar(1 / dimension)
+      outer.current.scale.setScalar(Number.isFinite(dimension) && dimension > 0 ? 1 / dimension : 1)
     }, [width, height, depth, box3, precise])
 
     React.useImperativeHandle(fRef, () => ref.current, [])

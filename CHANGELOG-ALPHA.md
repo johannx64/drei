@@ -502,6 +502,12 @@ needs a stencil buffer as well (`gl={{ stencil: true }}`).
 
 ### Bug Fixes
 
+#### Keep finite scale for empty or flat bounds
+
+Zero-length or non-finite dimensions leave the scale at identity instead of collapsing or producing infinity.
+
+**Files changed:** `src/core/Staging/Resize/Resize.tsx`, `test/browser/Resize.test.tsx`
+
 #### `Outlines` from the root entry is the WebGPU implementation (#2803, #2818)
 
 The root and `/experimental` entries exported the GLSL `Outlines`, a `ShaderMaterial` that the
