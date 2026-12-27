@@ -502,6 +502,12 @@ needs a stencil buffer as well (`gl={{ stencil: true }}`).
 
 ### Bug Fixes
 
+#### Exclude hidden instances from raycasting
+
+The raycast check now excludes indices at or beyond the visible instance count.
+
+**Files changed:** `src/core/Helpers/Instances/Instances.tsx`, `test/browser/InstancesRaycast.test.tsx`
+
 #### `Outlines` from the root entry is the WebGPU implementation (#2803, #2818)
 
 The root and `/experimental` entries exported the GLSL `Outlines`, a `ShaderMaterial` that the
