@@ -105,7 +105,7 @@ export function PerformanceMonitor({
     },
   }))
 
-  let lastFactor = 0
+  const lastFactor = useRef(api.factor)
   useFrame(() => {
     const { frames, averages } = api
 
@@ -115,8 +115,8 @@ export function PerformanceMonitor({
     if (averages.length < iterations) {
       frames.push(performance.now())
       const msPassed = frames[frames.length - 1] - frames[0]
-      if (msPassed >= ms) {
-        api.fps = Math.round((frames.length / msPassed) * 1000 * decimalPlacesRatio) / decimalPlacesRatio
+      if (msPassed > 0 && msPassed >= ms) {
+        api.fps = Math.round(((frames.length - 1) / msPassed) * 1000 * decimalPlacesRatio) / decimalPlacesRatio
         api.refreshrate = Math.max(api.refreshrate, api.fps)
         averages[api.index++ % iterations] = api.fps
         if (averages.length === iterations) {
@@ -138,8 +138,8 @@ export function PerformanceMonitor({
             api.subscriptions.forEach((value) => value.onDecline && value.onDecline(api))
           }
 
-          if (lastFactor !== api.factor) {
-            lastFactor = api.factor
+          if (lastFactor.current !== api.factor) {
+            lastFactor.current = api.factor
             if (onChange) onChange(api)
             api.subscriptions.forEach((value) => value.onChange && value.onChange(api))
           }

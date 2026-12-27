@@ -502,6 +502,12 @@ needs a stencil buffer as well (`gl={{ stencil: true }}`).
 
 ### Bug Fixes
 
+#### Count frame intervals and notify real factor changes
+
+FPS measures the intervals between samples, and saturated or unchanged factors no longer cause spurious change callbacks.
+
+**Files changed:** `src/core/Performance/PerformanceMonitor/PerformanceMonitor.tsx`, `test/browser/PerformanceMonitor.test.tsx`
+
 #### `Outlines` from the root entry is the WebGPU implementation (#2803, #2818)
 
 The root and `/experimental` entries exported the GLSL `Outlines`, a `ShaderMaterial` that the
