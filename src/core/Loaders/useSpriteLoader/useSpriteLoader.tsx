@@ -101,7 +101,6 @@ export function useSpriteLoader<Url extends string>(
   const totalFrames = React.useRef(0)
   const aspectFactor = 0.1
   const inputRef = React.useRef(input)
-  const jsonRef = React.useRef(json)
   const animationFramesRef = React.useRef(animationNames)
   const [spriteData, setSpriteData] = useState<SpriteData | null>(null)
   const [spriteTexture, setSpriteTexture] = React.useState<THREE.Texture>(new THREE.Texture())
@@ -477,24 +476,30 @@ export function useSpriteLoader<Url extends string>(
   )
 
   React.useLayoutEffect(() => {
-    if (jsonRef.current && inputRef.current) {
-      loadJsonAndTextureAndExecuteCallback(jsonRef.current, inputRef.current, parseSpriteData)
-    } else if (inputRef.current) {
-      // only load the texture, this is an image sprite only
-      loadStandaloneSprite()
-    }
-
-    const _inputRef = inputRef.current
-
-    return () => {
-      if (_inputRef) {
-        useLoader.clear(TextureLoader, _inputRef)
-      }
-    }
-  }, [loadJsonAndTextureAndExecuteCallback, loadStandaloneSprite, parseSpriteData])
+    animationFramesRef.current = animationNames
+  }, [animationNames])
 
   React.useLayoutEffect(() => {
-    onLoad?.(spriteTexture, spriteData ?? null)
+    inputRef.current = input
+    let current = true
+    const apply = (data: SpriteData | null, texture: THREE.Texture) => {
+      if (current) parseSpriteData(data, texture)
+      else texture.dispose()
+    }
+    if (json && input) {
+      loadJsonAndTextureAndExecuteCallback(json, input, apply)
+    } else if (input) {
+      textureLoader.load(input, (texture) => apply(null, texture))
+    }
+
+    return () => {
+      current = false
+      if (input) useLoader.clear(TextureLoader, input)
+    }
+  }, [input, json, loadJsonAndTextureAndExecuteCallback, parseSpriteData, textureLoader])
+
+  React.useLayoutEffect(() => {
+    if (spriteTexture.image) onLoad?.(spriteTexture, spriteData ?? null)
   }, [spriteTexture, spriteData, onLoad])
 
   return { spriteObj, loadJsonAndTexture }

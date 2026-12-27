@@ -502,6 +502,12 @@ needs a stencil buffer as well (`gl={{ stencil: true }}`).
 
 ### Bug Fixes
 
+#### Reload changed input and notify once real images load
+
+Input URL changes reload the sprite data, superseded effect callbacks are ignored and the initial empty texture no longer triggers onLoad.
+
+**Files changed:** `src/core/Loaders/useSpriteLoader/useSpriteLoader.tsx`, `test/browser/useSpriteLoader.test.tsx`
+
 #### `Outlines` from the root entry is the WebGPU implementation (#2803, #2818)
 
 The root and `/experimental` entries exported the GLSL `Outlines`, a `ShaderMaterial` that the
