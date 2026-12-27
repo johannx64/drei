@@ -502,6 +502,12 @@ needs a stencil buffer as well (`gl={{ stencil: true }}`).
 
 ### Bug Fixes
 
+#### Dispose its internally allocated geometry
+
+Unmount disposes ScreenQuad''s owned geometry without disposing any user-provided geometry prop.
+
+**Files changed:** `src/core/Geometry/ScreenQuad/ScreenQuad.tsx`, `test/browser/ScreenQuad.test.tsx`
+
 #### `Outlines` from the root entry is the WebGPU implementation (#2803, #2818)
 
 The root and `/experimental` entries exported the GLSL `Outlines`, a `ShaderMaterial` that the

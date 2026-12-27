@@ -43,6 +43,7 @@ export const ScreenQuad: ForwardRefComponent<ScreenQuadProps, THREE.Mesh> = /* @
   ScreenQuadProps
 >(function ScreenQuad({ children, ...restProps }, ref) {
   const geometry = React.useMemo(createScreenQuadGeometry, [])
+  React.useEffect(() => () => geometry.dispose(), [geometry])
 
   return (
     <mesh ref={ref} geometry={geometry} frustumCulled={false} {...restProps}>
