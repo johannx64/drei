@@ -502,6 +502,12 @@ needs a stencil buffer as well (`gl={{ stencil: true }}`).
 
 ### Bug Fixes
 
+#### Update helpers for a replacement object on a stable ref
+
+Helper registration tracks the actual current target, preserves stable registrations on unchanged renders, and disposes the previous helper on replacement.
+
+**Files changed:** `src/core/Gizmos/useHelper/useHelper.tsx`, `test/browser/useHelper.test.tsx`
+
 #### `Outlines` from the root entry is the WebGPU implementation (#2803, #2818)
 
 The root and `/experimental` entries exported the GLSL `Outlines`, a `ShaderMaterial` that the

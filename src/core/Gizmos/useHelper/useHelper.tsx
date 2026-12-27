@@ -34,24 +34,55 @@ export function useHelper<T extends HelperConstructor>(
 ) {
   const helper = React.useRef<HelperType>(null)
   const scene = useThree((state) => state.scene)
+  const registration = React.useRef<{
+    target: unknown
+    constructor: T
+    args: unknown[]
+    scene: typeof scene
+    dispose: () => void
+  } | null>(null)
   React.useLayoutEffect(() => {
-    let currentHelper: HelperType = undefined!
+    const target = object3D && object3D.current
+    const previous = registration.current
+    if (
+      previous &&
+      previous.target === target &&
+      previous.constructor === helperConstructor &&
+      previous.scene === scene &&
+      previous.args.length === args.length &&
+      args.every((arg, i) => Object.is(arg, previous.args[i]))
+    )
+      return
 
-    if (object3D && object3D?.current && helperConstructor) {
-      helper.current = currentHelper = new (helperConstructor as any)(object3D.current, ...args)
-    }
-
-    if (currentHelper) {
+    previous?.dispose()
+    registration.current = null
+    helper.current = null
+    if (target && helperConstructor) {
+      const currentHelper: HelperType = new (helperConstructor as any)(target, ...args)
+      helper.current = currentHelper
       // Prevent the helpers from blocking rays
       currentHelper.traverse((child) => (child.raycast = () => null))
       scene.add(currentHelper)
-      return () => {
-        helper.current = undefined!
-        scene.remove(currentHelper)
-        currentHelper.dispose?.()
+      registration.current = {
+        target,
+        constructor: helperConstructor,
+        args: [...args],
+        scene,
+        dispose: () => {
+          scene.remove(currentHelper)
+          currentHelper.dispose?.()
+        },
       }
     }
-  }, [scene, helperConstructor, object3D, ...args])
+  })
+  React.useLayoutEffect(
+    () => () => {
+      registration.current?.dispose()
+      registration.current = null
+      helper.current = null
+    },
+    []
+  )
 
   useFrame(() => void helper.current?.update?.())
   return helper
