@@ -24,6 +24,7 @@ export default defineConfig({
       'src/utils/renderState.test.ts',
       'src/utils/damp.test.ts',
       'src/utils/damp.maath.test.ts',
+      'src/legacy/Geometry/Line/Line.test.ts',
     ],
     environment: 'node',
     globals: true,

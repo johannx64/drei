@@ -54,7 +54,7 @@ export const Line: ForwardRefComponent<LineProps, Line2 | LineSegments2> = /* @_
   const line2 = React.useMemo(() => (segments ? new LineSegments2() : new Line2()), [segments])
 
   const lineMaterial = React.useMemo(() => new LineMaterial(), [])
-  const itemSize = (vertexColors?.[0] as number[] | undefined)?.length === 4 ? 4 : 3
+  const itemSize = vertexColors?.some((c) => Array.isArray(c) && c.length === 4) ? 4 : 3
   const lineGeom = React.useMemo(() => {
     const geom = segments ? new LineSegmentsGeometry() : new LineGeometry()
     const pValues = points.map((p) => {
@@ -78,7 +78,11 @@ export const Line: ForwardRefComponent<LineProps, Line2 | LineSegments2> = /* @_
       // LineSegmentsGeometry.setColors only supports RGB (itemSize 3)
       // For RGBA, we need to manually set the attributes
       if (itemSize === 4) {
-        const colors = new Float32Array(cValues.flat())
+        const rgba = cValues.map((c) => [c[0], c[1], c[2], c[3] ?? 1])
+        // A continuous line shares each interior vertex between adjacent segments.
+        const colors = new Float32Array(
+          segments ? rgba.flat() : rgba.slice(0, -1).flatMap((start, i) => [...start, ...rgba[i + 1]])
+        )
         const instanceColorBuffer = new InstancedInterleavedBuffer(colors, 8, 1) // rgba, rgba
         geom.setAttribute('instanceColorStart', new InterleavedBufferAttribute(instanceColorBuffer, 4, 0))
         geom.setAttribute('instanceColorEnd', new InterleavedBufferAttribute(instanceColorBuffer, 4, 4))
