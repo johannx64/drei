@@ -25,6 +25,10 @@ function useDepthBuffer({ size = 256, frames = Infinity }: { size?: number; fram
   // A ref, so the count survives re-renders and `frames` holds
   const count = React.useRef(0)
   const depthFBO = useFBO(w, h, depthConfig)
+  // Resizing the target invalidates its contents, so a finite budget must capture again.
+  React.useLayoutEffect(() => {
+    count.current = 0
+  }, [w, h])
   useFrame((state) => {
     if (frames === Infinity || count.current < frames) {
       withRenderTarget(state.renderer, () => {

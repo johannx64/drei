@@ -17,6 +17,8 @@ describe.each(['WebGLRenderer', 'WebGPURenderer'] as const)('useDepthBuffer, %s'
   let root: ReturnType<typeof createLegacyRoot>
   let state: RootState | LegacyRootState
   let depth: Texture | undefined
+  let committedSize: number | undefined
+  let committedTick: number | undefined
 
   beforeEach(async () => {
     canvas = document.createElement('canvas')
@@ -40,11 +42,17 @@ describe.each(['WebGLRenderer', 'WebGPURenderer'] as const)('useDepthBuffer, %s'
     renderer.dispose()
     canvas.remove()
     depth = undefined
+    committedSize = undefined
+    committedTick = undefined
   })
 
-  function Capture({ frames }: { frames?: number; tick?: number }) {
+  function Capture({ frames, size = 64, tick }: { frames?: number; size?: number; tick?: number }) {
     state = useThree() as RootState
-    depth = useDepthBuffer({ size: 64, frames })
+    depth = useDepthBuffer({ size, frames })
+    React.useLayoutEffect(() => {
+      committedSize = size
+      committedTick = tick
+    }, [size, tick])
     return null
   }
 
@@ -73,6 +81,28 @@ describe.each(['WebGLRenderer', 'WebGPURenderer'] as const)('useDepthBuffer, %s'
     state.advance(performance.now())
 
     expect(captures.count).toBe(1)
+  })
+
+  test('frames captures the resized buffer once without restarting on unrelated re-renders', async () => {
+    root.render(<Capture frames={1} size={32} />)
+    await expect.poll(() => committedSize).toBe(32)
+    const captures = countCaptures()
+
+    state.advance(performance.now())
+    expect(captures.count).toBe(1)
+    expect(depth?.image).toMatchObject({ width: 32, height: 32 })
+
+    root.render(<Capture frames={1} size={64} />)
+    await expect.poll(() => committedSize).toBe(64)
+    state.advance(performance.now())
+    state.advance(performance.now())
+
+    expect(captures.count).toBe(2)
+    expect(depth?.image).toMatchObject({ width: 64, height: 64 })
+    root.render(<Capture frames={1} size={64} tick={1} />)
+    await expect.poll(() => committedTick).toBe(1)
+    state.advance(performance.now())
+    expect(captures.count).toBe(2)
   })
 
   if (rendererType === 'WebGPURenderer') {

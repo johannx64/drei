@@ -101,6 +101,10 @@ function useDepthBuffer({ size = 256, frames = Infinity }: UseDepthBufferOptions
 
   //* Capture depth - runs after spotlights hide, before render --
   const frameCount = React.useRef(0)
+  // The new ping-pong targets have no captured depth yet.
+  React.useLayoutEffect(() => {
+    frameCount.current = 0
+  }, [targetA, targetB])
 
   useFrame(
     (state) => {
