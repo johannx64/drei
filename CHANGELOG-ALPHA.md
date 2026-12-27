@@ -502,6 +502,12 @@ needs a stencil buffer as well (`gl={{ stencil: true }}`).
 
 ### Bug Fixes
 
+#### Refresh pointer bounds when target changes
+
+TrackballControls updates screen-coordinate dimensions on control and DOM target changes.
+
+**Files changed:** `src/core/Controls/TrackballControls/TrackballControls.tsx`, `test/browser/TrackballControls.test.tsx`
+
 #### `Outlines` from the root entry is the WebGPU implementation (#2803, #2818)
 
 The root and `/experimental` entries exported the GLSL `Outlines`, a `ShaderMaterial` that the

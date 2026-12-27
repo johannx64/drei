@@ -1,6 +1,7 @@
 import * as React from 'react'
 import { createRoot, useThree, type RootState } from '@react-three/fiber/legacy'
 import { WebGLRenderer } from 'three'
+import type { TrackballControls as TrackballControlsImpl } from 'three/examples/jsm/controls/TrackballControls.js'
 import { afterEach, beforeEach, expect, test } from 'vitest'
 import { TrackballControls } from '../../src/core/Controls/TrackballControls/TrackballControls'
 
@@ -69,4 +70,22 @@ test('dragging rotates the camera under frameloop="demand"', async () => {
   }
   pointer('pointerup', 160, 100)
   await expect.poll(() => state.camera.position.distanceTo(start)).toBeGreaterThan(0.1)
+})
+
+test('switching domElement refreshes pointer-coordinate dimensions', async () => {
+  const controls = React.createRef<TrackballControlsImpl>()
+  const target = document.createElement('div')
+  target.style.width = '320px'
+  target.style.height = '120px'
+  document.body.append(target)
+  try {
+    root.render(<TrackballControls ref={controls} domElement={canvas} />)
+    await expect.poll(() => controls.current?.screen.width).toBe(200)
+    root.render(<TrackballControls ref={controls} domElement={target} />)
+    await expect.poll(() => controls.current?.domElement).toBe(target)
+    expect(controls.current!.screen.width).toBe(320)
+    expect(controls.current!.screen.height).toBe(120)
+  } finally {
+    target.remove()
+  }
 })

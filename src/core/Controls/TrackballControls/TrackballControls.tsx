@@ -95,7 +95,7 @@ export const TrackballControls: ForwardRefComponent<TrackballControlsProps, Trac
 
       React.useEffect(() => {
         controls.handleResize()
-      }, [viewport])
+      }, [viewport, controls, explDomElement])
 
       React.useEffect(() => {
         if (makeDefault) {
