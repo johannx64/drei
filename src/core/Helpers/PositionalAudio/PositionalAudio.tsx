@@ -42,13 +42,18 @@ export const PositionalAudio: ForwardRefComponent<PositionalAudioProps, Position
           _sound.play()
         }
       }
-    }, [buffer, camera, distance, loop])
+    }, [buffer, distance, loop])
 
     React.useEffect(() => {
-      const _sound = sound.current
       camera.add(listener)
       return () => {
         camera.remove(listener)
+      }
+    }, [camera, listener])
+
+    React.useEffect(() => {
+      const _sound = sound.current
+      return () => {
         if (_sound) {
           if (_sound.isPlaying) _sound.stop()
           if (_sound.source && (_sound.source as any)._connected) _sound.disconnect()
