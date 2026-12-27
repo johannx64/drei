@@ -502,6 +502,12 @@ needs a stencil buffer as well (`gl={{ stencil: true }}`).
 
 ### Bug Fixes
 
+#### Include resolved face paths in the loader cache key
+
+Changing the base path while keeping the same face names loads the correct cube texture and keeps preloading cache keys consistent.
+
+**Files changed:** `src/core/Textures/CubeTexture/CubeTexture.tsx`, `test/browser/CubeTexture.test.tsx`
+
 #### `Outlines` from the root entry is the WebGPU implementation (#2803, #2818)
 
 The root and `/experimental` entries exported the GLSL `Outlines`, a `ShaderMaterial` that the

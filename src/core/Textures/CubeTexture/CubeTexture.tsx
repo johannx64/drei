@@ -16,12 +16,17 @@ export interface CubeTextureProps extends CubeTextureOptions {
 //* Hook ==============================
 
 export function useCubeTexture(files: string[], { path }: CubeTextureOptions): _CubeTexture {
-  const [cubeTexture] = useLoader(CubeTextureLoader, [files], (loader) => loader.setPath(path))
+  const urls = files.map((file) => (path ?? '') + file)
+  const [cubeTexture] = useLoader(CubeTextureLoader, [urls], (loader) => loader.setPath(''), undefined, [
+    JSON.stringify(urls),
+  ])
   return cubeTexture
 }
 
-useCubeTexture.preload = (files: string[], { path }: CubeTextureOptions) =>
-  useLoader.preload(CubeTextureLoader, [files], (loader) => loader.setPath(path))
+useCubeTexture.preload = (files: string[], { path }: CubeTextureOptions) => {
+  const urls = files.map((file) => (path ?? '') + file)
+  useLoader.preload(CubeTextureLoader, [urls], (loader) => loader.setPath(''), undefined, [JSON.stringify(urls)])
+}
 
 /**
  * Loads a cube texture (6 images) for use as environment maps.
