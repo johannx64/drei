@@ -67,11 +67,8 @@ export function useAnimations<T extends AnimationClip>(
       // Clean up only when clips change, wipe out lazy actions and uncache clips
       lazyActions.current = {}
       mixer.stopAllAction()
-      Object.values(api.actions).forEach((action) => {
-        if (currentRoot) {
-          mixer.uncacheAction(action as AnimationClip, currentRoot)
-        }
-      })
+      // Uncache by clip, without evaluating the lazy action getters.
+      if (currentRoot) clips.forEach((clip) => mixer.uncacheAction(clip, currentRoot))
     }
   }, [clips])
 
