@@ -60,7 +60,7 @@ export const PointerLockControls: ForwardRefComponent<PointerLockControlsProps, 
             setEvents({ compute: oldComputeOffsets })
           }
         }
-      }, [enabled, controls])
+      }, [enabled, controls, explDomElement, get, setEvents])
 
       React.useEffect(() => {
         const callback = (e: THREE.Event) => {
@@ -74,7 +74,9 @@ export const PointerLockControls: ForwardRefComponent<PointerLockControlsProps, 
         if (onUnlock) controls.addEventListener('unlock', onUnlock)
 
         // Enforce previous interaction
-        const handler = () => controls.lock()
+        const handler = () => {
+          if (enabled) controls.lock()
+        }
         const elements = selector ? Array.from(document.querySelectorAll(selector)) : [document]
         elements.forEach((element) => element && element.addEventListener('click', handler))
 
@@ -84,7 +86,7 @@ export const PointerLockControls: ForwardRefComponent<PointerLockControlsProps, 
           if (onUnlock) controls.removeEventListener('unlock', onUnlock)
           elements.forEach((element) => (element ? element.removeEventListener('click', handler) : undefined))
         }
-      }, [onChange, onLock, onUnlock, selector, controls, invalidate])
+      }, [onChange, onLock, onUnlock, selector, controls, invalidate, enabled])
 
       React.useEffect(() => {
         if (makeDefault) {
@@ -95,6 +97,6 @@ export const PointerLockControls: ForwardRefComponent<PointerLockControlsProps, 
         }
       }, [makeDefault, controls])
 
-      return <primitive ref={ref} object={controls} {...rest} />
+      return <primitive ref={ref} object={controls} enabled={enabled} {...rest} />
     }
   )

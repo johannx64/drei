@@ -502,6 +502,12 @@ needs a stencil buffer as well (`gl={{ stencil: true }}`).
 
 ### Bug Fixes
 
+#### Respect enabled and updated DOM targets
+
+Disabled click selectors do not request pointer lock and changing the DOM target reconnects controls.
+
+**Files changed:** `src/core/Controls/PointerLockControls/PointerLockControls.tsx`, `test/browser/PointerLockControls.test.tsx`
+
 #### `Outlines` from the root entry is the WebGPU implementation (#2803, #2818)
 
 The root and `/experimental` entries exported the GLSL `Outlines`, a `ShaderMaterial` that the
