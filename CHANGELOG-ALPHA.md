@@ -502,6 +502,12 @@ needs a stencil buffer as well (`gl={{ stencil: true }}`).
 
 ### Bug Fixes
 
+#### Forward fullscreen settings and reset multisampling
+
+Fullscreen Fbo forwards its target settings and re-allocates the target when multisampling changes, including changes to zero.
+
+**Files changed:** `src/core/Portal/Fbo/Fbo.tsx`, `test/browser/Fbo.test.tsx`
+
 #### `Outlines` from the root entry is the WebGPU implementation (#2803, #2818)
 
 The root and `/experimental` entries exported the GLSL `Outlines`, a `ShaderMaterial` that the

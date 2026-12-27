@@ -43,7 +43,7 @@ export function useFBO(
   const viewport = useThree((state) => state.viewport)
   const _width = typeof width === 'number' ? width : size.width * viewport.dpr
   const _height = typeof height === 'number' ? height : size.height * viewport.dpr
-  const _settings = (typeof width === 'number' ? settings : (width as FBOSettings)) || {}
+  const _settings = (typeof width === 'object' ? width : settings) || {}
   const { samples = 0, depth, ...targetSettings } = _settings
 
   const depthBuffer = depth ?? _settings.depthBuffer // backwards compatibility for deprecated `depth` prop
@@ -65,8 +65,12 @@ export function useFBO(
   }, [])
 
   React.useLayoutEffect(() => {
+    if (target.samples !== samples) {
+      // GPU allocations depend on sample count even when the dimensions are unchanged.
+      target.dispose()
+      target.samples = samples
+    }
     target.setSize(_width, _height)
-    if (samples) target.samples = samples
   }, [samples, target, _width, _height])
 
   React.useEffect(() => {
