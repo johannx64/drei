@@ -24,6 +24,7 @@ export default defineConfig({
       'src/utils/renderState.test.ts',
       'src/utils/damp.test.ts',
       'src/utils/damp.maath.test.ts',
+      'src/core/Geometry/CatmullRomLine/CatmullRomLine.test.ts',
     ],
     environment: 'node',
     globals: true,
@@ -38,6 +39,7 @@ export default defineConfig({
       '@drei/dist': path.resolve(__dirname, 'dist'),
       // src/utils/damp.ts imports three through the build alias; plain three is enough in node
       '#three': 'three',
+      '#drei-platform': path.resolve(__dirname, 'src/utils/drei-platform.ts'),
     },
   },
 })

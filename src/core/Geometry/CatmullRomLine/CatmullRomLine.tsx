@@ -63,19 +63,31 @@ export const CatmullRomLine: ForwardRefComponent<CatmullRomLineProps, Line2> = /
     const mappedColors = vertexColors.map((color) =>
       color instanceof Color ? color : new Color(...(color as [number, number, number]))
     )
-    if (closed) mappedColors.push(mappedColors[0].clone())
+    const opacities = vertexColors.some((color) => Array.isArray(color) && color.length === 4)
+      ? vertexColors.map((color) => (Array.isArray(color) ? (color[3] ?? 1) : 1))
+      : undefined
+    if (closed) {
+      mappedColors.push(mappedColors[0].clone())
+      opacities?.push(opacities[0])
+    }
 
-    const iColors: Color[] = [mappedColors[0]]
+    const toVertexColor = (color: Color, opacity?: number): Color | [number, number, number, number] =>
+      opacity === undefined ? color : [color.r, color.g, color.b, opacity]
+    const iColors = [toVertexColor(mappedColors[0], opacities?.[0])]
     const divisions = segments / (mappedColors.length - 1)
     for (let i = 1; i < segments; i++) {
       const alpha = (i % divisions) / divisions
       const colorIndex = Math.floor(i / divisions)
-      iColors.push(mappedColors[colorIndex].clone().lerp(mappedColors[colorIndex + 1], alpha))
+      const color = mappedColors[colorIndex].clone().lerp(mappedColors[colorIndex + 1], alpha)
+      const opacity = opacities
+        ? opacities[colorIndex] + (opacities[colorIndex + 1] - opacities[colorIndex]) * alpha
+        : undefined
+      iColors.push(toVertexColor(color, opacity))
     }
-    iColors.push(mappedColors[mappedColors.length - 1])
+    iColors.push(toVertexColor(mappedColors[mappedColors.length - 1], opacities?.[mappedColors.length - 1]))
 
     return iColors
-  }, [vertexColors, segments])
+  }, [vertexColors, segments, closed])
 
   return <LineComp ref={ref} points={segmentedPoints} vertexColors={interpolatedVertexColors} {...rest} />
 })
