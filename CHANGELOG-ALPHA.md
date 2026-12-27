@@ -502,6 +502,12 @@ needs a stencil buffer as well (`gl={{ stencil: true }}`).
 
 ### Bug Fixes
 
+#### Bind and release keyboard input on the configured element
+
+Keyboard input uses the dedicated Three.js keyboard registration rather than connecting the pointer target twice.
+
+**Files changed:** `src/core/Controls/OrbitControls/OrbitControls.tsx`, `test/browser/OrbitControls.test.tsx`
+
 #### `Outlines` from the root entry is the WebGPU implementation (#2803, #2818)
 
 The root and `/experimental` entries exported the GLSL `Outlines`, a `ShaderMaterial` that the

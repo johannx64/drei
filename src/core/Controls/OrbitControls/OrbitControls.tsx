@@ -62,7 +62,7 @@ export const OrbitControls: ForwardRefComponent<OrbitControlsProps, OrbitControl
       ref
     ) => {
       // destructure from useThree
-      const { invalidate, camera: defaultCamera, renderer, events, setEvents, set, get, performance } = useThree()
+      const { invalidate, camera: defaultCamera, renderer, events, set, get, performance } = useThree()
       const explCamera = (camera || defaultCamera) as OrthographicCamera | PerspectiveCamera
       const explDomElement = (domElement || events.connected || renderer.domElement) as HTMLElement
       const controls = React.useMemo(() => new OrbitControlsImpl(explCamera), [explCamera])
@@ -75,13 +75,12 @@ export const OrbitControls: ForwardRefComponent<OrbitControlsProps, OrbitControl
       )
 
       React.useEffect(() => {
-        if (keyEvents) {
-          controls.connect(keyEvents === true ? explDomElement : keyEvents)
-        }
-
         controls.connect(explDomElement)
+        if (keyEvents) {
+          controls.listenToKeyEvents(keyEvents === true ? explDomElement : keyEvents)
+        }
         return () => void controls.dispose()
-      }, [keyEvents, explDomElement, regress, controls, invalidate])
+      }, [keyEvents, explDomElement, controls])
 
       React.useEffect(() => {
         const callback = (e: OrbitControlsChangeEvent) => {
@@ -107,7 +106,7 @@ export const OrbitControls: ForwardRefComponent<OrbitControlsProps, OrbitControl
           controls.removeEventListener('end', onEndCb)
           controls.removeEventListener('change', callback)
         }
-      }, [onChange, onStart, onEnd, controls, invalidate, setEvents])
+      }, [onChange, onStart, onEnd, controls, invalidate, regress, performance])
 
       React.useEffect(() => {
         if (makeDefault) {
