@@ -502,6 +502,12 @@ needs a stencil buffer as well (`gl={{ stencil: true }}`).
 
 ### Bug Fixes
 
+#### Allocate a new matrix buffer for changing sample counts
+
+The matrix attribute has exactly the current sample count when growing or shrinking.
+
+**Files changed:** `src/core/Helpers/Sampler/Sampler.tsx`, `test/browser/Sampler.test.tsx`
+
 #### `Outlines` from the root entry is the WebGPU implementation (#2803, #2818)
 
 The root and `/experimental` entries exported the GLSL `Outlines`, a `ShaderMaterial` that the

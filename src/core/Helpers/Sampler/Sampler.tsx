@@ -90,7 +90,9 @@ export function useSurfaceSampler(
   })
 
   React.useLayoutEffect(() => {
-    if (typeof mesh.current === 'undefined') return
+    if (!mesh.current) return
+
+    const sampledBuffer = new InstancedBufferAttribute(new Float32Array(count * 16), 16)
 
     const sampler = new MeshSurfaceSampler(mesh.current)
 
@@ -131,16 +133,16 @@ export function useSurfaceSampler(
         instanceMesh.current.setMatrixAt(i, dummy.matrix)
       }
 
-      dummy.matrix.toArray(buffer.array, i * 16)
+      dummy.matrix.toArray(sampledBuffer.array, i * 16)
     }
 
     if (instanceMesh?.current) {
       instanceMesh.current.instanceMatrix.needsUpdate = true
     }
 
-    buffer.needsUpdate = true
+    sampledBuffer.needsUpdate = true
 
-    setBuffer(new InstancedBufferAttribute(buffer.array, buffer.itemSize).copy(buffer))
+    setBuffer(sampledBuffer)
   }, [mesh, instanceMesh, weight, count, transform])
 
   return buffer
