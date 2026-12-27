@@ -67,9 +67,14 @@ export function Fisheye({
   }, [width, height])
 
   const radius = (Math.sqrt(width * width + height * height) / 100) * (0.5 + zoom / 2)
-  const normal = new THREE.Vector3()
-  const sph = new THREE.Sphere(new THREE.Vector3(), radius)
-  const normalMatrix = new THREE.Matrix3()
+  const normal = React.useMemo(() => new THREE.Vector3(), [])
+  const sph = React.useMemo(() => new THREE.Sphere(new THREE.Vector3()), [])
+  const normalMatrix = React.useMemo(() => new THREE.Matrix3(), [])
+  // The portal can retain its initial compute callback. Keep the sphere it reads
+  // in sync with the visible geometry rather than replacing the callback on zoom.
+  React.useLayoutEffect(() => {
+    sph.radius = radius
+  }, [sph, radius])
 
   const compute = React.useCallback(
     (event, state, prev) => {
@@ -90,8 +95,8 @@ export function Fisheye({
       state.raycaster.ray.direction.applyNormalMatrix(normalMatrix).multiplyScalar(-1)
       return undefined
     },
-    [width, height]
-  ) // fix things when resized #2165
+    [orthoC, sph, normal, normalMatrix]
+  )
 
   useFrame(
     ({ renderer }) => {
