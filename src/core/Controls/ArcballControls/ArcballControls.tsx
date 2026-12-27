@@ -56,7 +56,7 @@ export const ArcballControls: ForwardRefComponent<ArcballControlsProps, ArcballC
       useEffect(() => {
         controls.connect(explDomElement)
         return () => void controls.dispose()
-      }, [explDomElement, regress, controls, invalidate])
+      }, [explDomElement, controls])
 
       useEffect(() => {
         const callback = (e: Event) => {
@@ -74,7 +74,7 @@ export const ArcballControls: ForwardRefComponent<ArcballControlsProps, ArcballC
           if (onStart) controls.removeEventListener('start', onStart)
           if (onEnd) controls.removeEventListener('end', onEnd)
         }
-      }, [onChange, onStart, onEnd])
+      }, [onChange, onStart, onEnd, controls, invalidate, regress, performance])
 
       useEffect(() => {
         if (makeDefault) {

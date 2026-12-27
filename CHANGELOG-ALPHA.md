@@ -502,6 +502,12 @@ needs a stencil buffer as well (`gl={{ stencil: true }}`).
 
 ### Bug Fixes
 
+#### Refresh change listeners when the camera changes
+
+Control change events follow replacement cameras and remove the previous listeners.
+
+**Files changed:** `src/core/Controls/ArcballControls/ArcballControls.tsx`, `test/browser/ArcballControls.test.tsx`
+
 #### `Outlines` from the root entry is the WebGPU implementation (#2803, #2818)
 
 The root and `/experimental` entries exported the GLSL `Outlines`, a `ShaderMaterial` that the
