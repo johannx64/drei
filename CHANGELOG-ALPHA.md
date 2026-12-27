@@ -502,6 +502,12 @@ needs a stencil buffer as well (`gl={{ stencil: true }}`).
 
 ### Bug Fixes
 
+#### DragControls respects transformed parents
+
+World-space pointer intersections are converted to parent-local positions and drag callbacks report consistent local and world matrices for automatic and controlled transforms.
+
+**Files changed:** `src/core/Controls/DragControls/DragControls.tsx`, `test/browser/DragControls.test.tsx`
+
 #### `Outlines` from the root entry is the WebGPU implementation (#2803, #2818)
 
 The root and `/experimental` entries exported the GLSL `Outlines`, a `ShaderMaterial` that the

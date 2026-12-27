@@ -121,7 +121,9 @@ export const DragControls: ForwardRefComponent<DragControlsProps, THREE.Group> =
         // Store initial pointer intersection point
         mousePosition3D.copy(event.point)
         startPointerPos.copy(event.point)
-        dragOffset.copy(mousePosition3D).sub(initialModelPosition)
+        dragOffset.copy(mousePosition3D)
+        ref.current.parent?.worldToLocal(dragOffset)
+        dragOffset.sub(initialModelPosition)
 
         // Set up drag plane
         if (!axisLock) {
@@ -168,14 +170,14 @@ export const DragControls: ForwardRefComponent<DragControlsProps, THREE.Group> =
           onDragStart && onDragStart(initialModelPosition)
         }
 
+        ref.current.updateWorldMatrix(true, false)
         const previousLocalMatrix = ref.current.matrix.clone()
-        const previousWorldMatrix = ref.current.matrixWorld.clone()
+        const previousWorldMatrix = previousLocalMatrix.clone()
+        if (ref.current.parent) previousWorldMatrix.premultiply(ref.current.parent.matrixWorld)
 
-        const intendedNewPosition = new THREE.Vector3(
-          mousePosition3D.x - dragOffset.x,
-          mousePosition3D.y - dragOffset.y,
-          mousePosition3D.z - dragOffset.z
-        )
+        const intendedNewPosition = mousePosition3D.clone()
+        ref.current.parent?.worldToLocal(intendedNewPosition)
+        intendedNewPosition.sub(dragOffset)
 
         // Apply drag limits
         if (dragLimits) {
@@ -193,18 +195,22 @@ export const DragControls: ForwardRefComponent<DragControlsProps, THREE.Group> =
         if (autoTransform) {
           ref.current.matrix.setPosition(intendedNewPosition)
 
+          ref.current.matrixWorldNeedsUpdate = true
+          ref.current.updateWorldMatrix(true, false)
           const deltaLocalMatrix = ref.current.matrix.clone().multiply(previousLocalMatrix.invert())
-          const deltaWorldMatrix = ref.current.matrix.clone().multiply(previousWorldMatrix.invert())
+          const deltaWorldMatrix = ref.current.matrixWorld.clone().multiply(previousWorldMatrix.invert())
 
           onDrag && onDrag(ref.current.matrix, deltaLocalMatrix, ref.current.matrixWorld, deltaWorldMatrix)
         } else {
           const tempMatrix = new THREE.Matrix4().copy(ref.current.matrix)
           tempMatrix.setPosition(intendedNewPosition)
 
+          const tempWorldMatrix = tempMatrix.clone()
+          if (ref.current.parent) tempWorldMatrix.premultiply(ref.current.parent.matrixWorld)
           const deltaLocalMatrix = tempMatrix.clone().multiply(previousLocalMatrix.invert())
-          const deltaWorldMatrix = tempMatrix.clone().multiply(previousWorldMatrix.invert())
+          const deltaWorldMatrix = tempWorldMatrix.clone().multiply(previousWorldMatrix.invert())
 
-          onDrag && onDrag(tempMatrix, deltaLocalMatrix, ref.current.matrixWorld, deltaWorldMatrix)
+          onDrag && onDrag(tempMatrix, deltaLocalMatrix, tempWorldMatrix, deltaWorldMatrix)
         }
 
         invalidate()
