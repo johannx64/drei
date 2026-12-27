@@ -182,8 +182,8 @@ function read(file) {
 function inspect(component, tree) {
   const { name, dir, file } = component
   const source = read(file)
-  const rel = path.relative(ROOT, dir)
-  const category = path.relative(path.join(SRC, tree), path.dirname(dir)) || '(root)'
+  const rel = path.relative(ROOT, dir).split(path.sep).join('/')
+  const category = path.relative(path.join(SRC, tree), path.dirname(dir)).split(path.sep).join('/') || '(root)'
   const story = exists(path.join(dir, `${name}.stories.tsx`))
   const testFile = [`${name}.test.ts`, `${name}.test.tsx`].map((f) => path.join(dir, f)).find(exists)
 
@@ -527,9 +527,9 @@ if (args.includes('--check')) {
     ...checkRegistry(status),
     ...CASE_MISMATCHES,
   ]
-  const stale = fs.existsSync(OUT) && read(OUT).trim() !== JSON.stringify(status, null, 2).trim()
+  const stale = fs.existsSync(OUT) && read(OUT).replace(/\r\n/g, '\n').trim() !== JSON.stringify(status, null, 2).trim()
   if (stale) problems.push('component-status.json is out of date — run `node scripts/audit-components.js`')
-  const staleTs = fs.existsSync(OUT_TS) && read(OUT_TS).trim() !== emitTs(status).trim()
+  const staleTs = fs.existsSync(OUT_TS) && read(OUT_TS).replace(/\r\n/g, '\n').trim() !== emitTs(status).trim()
   if (staleTs) problems.push('component-status.generated.ts is out of date — run `node scripts/audit-components.js`')
   if (problems.length) {
     console.error('✗ component audit failed:')
