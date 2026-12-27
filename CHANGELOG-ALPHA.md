@@ -502,6 +502,12 @@ needs a stencil buffer as well (`gl={{ stencil: true }}`).
 
 ### Bug Fixes
 
+#### Upload recomputed attribute data
+
+Recomputing an existing attribute marks the copied array for GPU upload instead of leaving stale vertex data.
+
+**Files changed:** `src/core/Helpers/ComputedAttribute/ComputedAttribute.tsx`, `test/browser/ComputedAttribute.test.tsx`
+
 #### `Outlines` from the root entry is the WebGPU implementation (#2803, #2818)
 
 The root and `/experimental` entries exported the GLSL `Outlines`, a `ShaderMaterial` that the

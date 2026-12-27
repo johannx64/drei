@@ -36,6 +36,7 @@ export const ComputedAttribute = ({ compute, name, ...props }: ComputedAttribute
 
       const attr = compute(parent)
       primitive.current.copy(attr)
+      primitive.current.needsUpdate = true
     }
   }, [compute])
 
