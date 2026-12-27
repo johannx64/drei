@@ -47,7 +47,7 @@ export const FlyControls: ForwardRefComponent<FlyControlsProps, FlyControlsImpl>
 
     controls.addEventListener?.('change', callback)
     return () => controls.removeEventListener?.('change', callback)
-  }, [onChange, invalidate])
+  }, [controls, onChange, invalidate])
 
   React.useEffect(() => {
     if (makeDefault) {
