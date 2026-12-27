@@ -57,7 +57,7 @@ export const componentStatus: Record<string, ComponentStatus> = {
   "ConvolutionMaterial": {"name":"ConvolutionMaterial","category":"Materials","classification":"implemented","rendererSupport":"dual","story":true,"test":true,"testAsserts":false,"docs":false,"legacy":true,"webgpu":true,"webgpuStory":true,"webgpuExercised":true,"webgpuIsCopy":false,"agnosticButNot":false,"legacyStory":false,"assignee":null,"reason":null},
   "CubeCamera": {"name":"CubeCamera","category":"Cameras","classification":"agnostic","rendererSupport":"universal","story":true,"test":false,"testAsserts":false,"docs":false,"legacy":false,"webgpu":false,"webgpuStory":false,"webgpuExercised":false,"webgpuIsCopy":false,"agnosticButNot":false,"legacyStory":false,"assignee":null,"reason":null},
   "CubeTexture": {"name":"CubeTexture","category":"Textures","classification":"agnostic","rendererSupport":"universal","story":true,"test":false,"testAsserts":false,"docs":false,"legacy":false,"webgpu":false,"webgpuStory":false,"webgpuExercised":false,"webgpuIsCopy":false,"agnosticButNot":false,"legacyStory":false,"assignee":null,"reason":null},
-  "CubicBezierLine": {"name":"CubicBezierLine","category":"Geometry","classification":"agnostic","rendererSupport":"universal","story":false,"test":true,"testAsserts":false,"docs":false,"legacy":false,"webgpu":false,"webgpuStory":false,"webgpuExercised":false,"webgpuIsCopy":false,"agnosticButNot":false,"legacyStory":false,"assignee":null,"reason":null},
+  "CubicBezierLine": {"name":"CubicBezierLine","category":"Geometry","classification":"agnostic","rendererSupport":"universal","story":false,"test":true,"testAsserts":true,"docs":false,"legacy":false,"webgpu":false,"webgpuStory":false,"webgpuExercised":false,"webgpuIsCopy":false,"agnosticButNot":false,"legacyStory":false,"assignee":null,"reason":null},
   "CurveModifier": {"name":"CurveModifier","category":"Geometry","classification":"agnostic","rendererSupport":"universal","story":true,"test":false,"testAsserts":false,"docs":false,"legacy":false,"webgpu":false,"webgpuStory":false,"webgpuExercised":false,"webgpuIsCopy":false,"agnosticButNot":false,"legacyStory":false,"assignee":null,"reason":null},
   "CycleRaycast": {"name":"CycleRaycast","category":"UI","classification":"agnostic","rendererSupport":"universal","story":false,"test":true,"testAsserts":false,"docs":false,"legacy":false,"webgpu":false,"webgpuStory":false,"webgpuExercised":false,"webgpuIsCopy":false,"agnosticButNot":false,"legacyStory":false,"assignee":null,"reason":null},
   "Decal": {"name":"Decal","category":"Geometry","classification":"agnostic","rendererSupport":"universal","story":true,"test":false,"testAsserts":false,"docs":true,"legacy":false,"webgpu":false,"webgpuStory":false,"webgpuExercised":false,"webgpuIsCopy":false,"agnosticButNot":false,"legacyStory":false,"assignee":null,"reason":null},
@@ -193,7 +193,7 @@ export const componentStatusTotals = {
   "webgpuCopies": 0,
   "agnosticButNot": 0,
   "withTestFile": 56,
-  "withRealTest": 3,
+  "withRealTest": 4,
   "withDocs": 49,
   "agentOk": 1,
   "humanOnly": 0

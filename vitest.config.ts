@@ -21,6 +21,7 @@ export default defineConfig({
     // Plus unit tests for helpers that run in node without a build.
     include: [
       'test/canary/**/*.test.{ts,mjs}',
+      'src/core/Geometry/CubicBezierLine/CubicBezierLine.test.ts',
       'src/utils/renderState.test.ts',
       'src/utils/damp.test.ts',
       'src/utils/damp.maath.test.ts',
@@ -38,6 +39,8 @@ export default defineConfig({
       '@drei/dist': path.resolve(__dirname, 'dist'),
       // src/utils/damp.ts imports three through the build alias; plain three is enough in node
       '#three': 'three',
+      // Resolve the platform alias so renderer-independent component tests can mock it.
+      '#drei-platform': path.resolve(__dirname, 'src/utils/drei-platform.ts'),
     },
   },
 })
