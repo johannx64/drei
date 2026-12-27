@@ -147,6 +147,9 @@ export function CubeCamera({
    * Track frame count to determine when to stop updating the cubemap for static reflections.
    */
   const countRef = useRef(0)
+  React.useLayoutEffect(() => {
+    countRef.current = 0
+  }, [fbo])
 
   useFrame(() => {
     if (ref.current && (frames === Infinity || countRef.current < frames)) {

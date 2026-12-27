@@ -502,6 +502,12 @@ needs a stencil buffer as well (`gl={{ stencil: true }}`).
 
 ### Bug Fixes
 
+#### Recapture a resized finite-frame cube target
+
+A replacement cube render target refreshes its finite frame budget rather than staying blank after resolution changes.
+
+**Files changed:** `src/core/Cameras/CubeCamera/CubeCamera.tsx`, `test/browser/CubeCamera.test.tsx`
+
 #### `Outlines` from the root entry is the WebGPU implementation (#2803, #2818)
 
 The root and `/experimental` entries exported the GLSL `Outlines`, a `ShaderMaterial` that the
