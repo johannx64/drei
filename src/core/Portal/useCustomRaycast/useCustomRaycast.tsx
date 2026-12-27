@@ -17,7 +17,7 @@ import { useThree } from '@react-three/fiber/extension'
  */
 export function useCustomRaycast(camera: Camera | React.RefObject<Camera>, props?: Partial<Raycaster>) {
   const pointer = useThree((state) => state.pointer)
-  const [raycast] = React.useState(() => {
+  const raycast = React.useMemo(() => {
     const raycaster = new Raycaster()
     if (props) applyProps(raycaster, props)
     return function (_: Raycaster, intersects: Intersection[]): void {
@@ -25,6 +25,6 @@ export function useCustomRaycast(camera: Camera | React.RefObject<Camera>, props
       const rc = this.constructor.prototype.raycast.bind(this)
       if (rc) rc(raycaster, intersects)
     }
-  })
+  }, [camera, pointer, props])
   return raycast
 }
