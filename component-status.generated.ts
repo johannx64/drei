@@ -50,7 +50,7 @@ export const componentStatus: Record<string, ComponentStatus> = {
   "CatmullRomLine": {"name":"CatmullRomLine","category":"Geometry","classification":"agnostic","rendererSupport":"universal","story":false,"test":true,"testAsserts":false,"docs":false,"legacy":false,"webgpu":false,"webgpuStory":false,"webgpuExercised":false,"webgpuIsCopy":false,"agnosticButNot":false,"legacyStory":false,"assignee":null,"reason":null},
   "Caustics": {"name":"Caustics","category":"Materials","classification":"implemented","rendererSupport":"dual","story":true,"test":true,"testAsserts":false,"docs":true,"legacy":true,"webgpu":true,"webgpuStory":false,"webgpuExercised":true,"webgpuIsCopy":false,"agnosticButNot":false,"legacyStory":true,"assignee":null,"reason":null},
   "Center": {"name":"Center","category":"Staging","classification":"agnostic","rendererSupport":"universal","story":true,"test":false,"testAsserts":false,"docs":true,"legacy":false,"webgpu":false,"webgpuStory":false,"webgpuExercised":false,"webgpuIsCopy":false,"agnosticButNot":false,"legacyStory":false,"assignee":null,"reason":null},
-  "Clone": {"name":"Clone","category":"Helpers","classification":"agnostic","rendererSupport":"universal","story":true,"test":true,"testAsserts":false,"docs":true,"legacy":false,"webgpu":false,"webgpuStory":false,"webgpuExercised":false,"webgpuIsCopy":false,"agnosticButNot":false,"legacyStory":false,"assignee":null,"reason":null},
+  "Clone": {"name":"Clone","category":"Helpers","classification":"agnostic","rendererSupport":"universal","story":true,"test":true,"testAsserts":true,"docs":true,"legacy":false,"webgpu":false,"webgpuStory":false,"webgpuExercised":false,"webgpuIsCopy":false,"agnosticButNot":false,"legacyStory":false,"assignee":null,"reason":null},
   "Cloud": {"name":"Cloud","category":"Effects","classification":"agnostic","rendererSupport":"universal","story":true,"test":false,"testAsserts":false,"docs":true,"legacy":false,"webgpu":false,"webgpuStory":false,"webgpuExercised":false,"webgpuIsCopy":false,"agnosticButNot":false,"legacyStory":false,"assignee":null,"reason":null},
   "ComputedAttribute": {"name":"ComputedAttribute","category":"Helpers","classification":"agnostic","rendererSupport":"universal","story":false,"test":true,"testAsserts":false,"docs":false,"legacy":false,"webgpu":false,"webgpuStory":false,"webgpuExercised":false,"webgpuIsCopy":false,"agnosticButNot":false,"legacyStory":false,"assignee":null,"reason":null},
   "ContactShadows": {"name":"ContactShadows","category":"Materials","classification":"implemented","rendererSupport":"dual","story":true,"test":true,"testAsserts":false,"docs":true,"legacy":true,"webgpu":true,"webgpuStory":true,"webgpuExercised":true,"webgpuIsCopy":false,"agnosticButNot":false,"legacyStory":true,"assignee":null,"reason":null},
@@ -193,7 +193,7 @@ export const componentStatusTotals = {
   "webgpuCopies": 0,
   "agnosticButNot": 0,
   "withTestFile": 56,
-  "withRealTest": 3,
+  "withRealTest": 4,
   "withDocs": 49,
   "agentOk": 1,
   "humanOnly": 0

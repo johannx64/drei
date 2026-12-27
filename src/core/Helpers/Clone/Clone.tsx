@@ -66,7 +66,11 @@ function createSpread(
 
   if (deep) {
     if (spread.geometry && deep !== 'materialsOnly') spread.geometry = spread.geometry.clone()
-    if (spread.material && deep !== 'geometriesOnly') spread.material = spread.material.clone()
+    if (spread.material && deep !== 'geometriesOnly') {
+      spread.material = Array.isArray(spread.material)
+        ? spread.material.map((material: THREE.Material) => material.clone())
+        : spread.material.clone()
+    }
   }
   if (inject) {
     if (typeof inject === 'function') spread = { ...spread, children: inject(child) }

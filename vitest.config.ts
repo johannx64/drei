@@ -21,6 +21,7 @@ export default defineConfig({
     // Plus unit tests for helpers that run in node without a build.
     include: [
       'test/canary/**/*.test.{ts,mjs}',
+      'src/core/Helpers/Clone/Clone.test.ts',
       'src/utils/renderState.test.ts',
       'src/utils/damp.test.ts',
       'src/utils/damp.maath.test.ts',
