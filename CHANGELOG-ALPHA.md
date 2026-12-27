@@ -502,6 +502,12 @@ needs a stencil buffer as well (`gl={{ stencil: true }}`).
 
 ### Bug Fixes
 
+#### Preserve orientation when the active camera changes
+
+The base rotation is refreshed when the camera changes even without default controls.
+
+**Files changed:** `src/core/Effects/CameraShake/CameraShake.tsx`, `test/browser/CameraShake.test.tsx`
+
 #### `Outlines` from the root entry is the WebGPU implementation (#2803, #2818)
 
 The root and `/experimental` entries exported the GLSL `Outlines`, a `ShaderMaterial` that the

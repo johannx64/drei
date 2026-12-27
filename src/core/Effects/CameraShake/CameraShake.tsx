@@ -98,11 +98,11 @@ export const CameraShake: ForwardRefComponent<CameraShakeProps, ShakeController 
         []
       )
 
-      React.useEffect(() => {
+      React.useLayoutEffect(() => {
+        const callback = () => void initialRotation.current.copy(camera.rotation)
+        callback()
         if (defaultControls) {
-          const callback = () => void (initialRotation.current = camera.rotation.clone())
           defaultControls.addEventListener('change', callback)
-          callback()
           return () => void defaultControls.removeEventListener('change', callback)
         }
       }, [camera, defaultControls])
