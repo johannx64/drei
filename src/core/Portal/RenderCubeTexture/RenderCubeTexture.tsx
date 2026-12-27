@@ -143,6 +143,20 @@ export const RenderCubeTexture: ForwardRefComponent<RenderCubeTextureProps, Rend
       const fboB = fboRef.current!.b
       const camera = cameraRef.current!
 
+      React.useLayoutEffect(() => {
+        for (const target of [fboA, fboB]) {
+          if (target.width === fboSize && target.height === fboSize) continue
+          // CubeTexture.image is an array of six faces; RenderTarget.setSize
+          // changes the dimensions on the array itself, not the individual faces.
+          const faces = target.texture.images as { width: number; height: number }[]
+          for (const face of faces) {
+            face.width = fboSize
+            face.height = fboSize
+          }
+          target.setSize(fboSize, fboSize)
+        }
+      }, [fboA, fboB, fboSize])
+
       // Which buffer is displayed (0 = A, 1 = B): the last one written
       const readBufferIndex = React.useRef(0)
       const displayTextureRef = React.useRef<THREE.CubeTexture>(fboA.texture)
@@ -205,6 +219,7 @@ export const RenderCubeTexture: ForwardRefComponent<RenderCubeTextureProps, Rend
               camera={camera}
               fboA={fboA}
               fboB={fboB}
+              fboSize={fboSize}
               readBufferIndex={readBufferIndex}
               displayTextureRef={displayTextureRef}
             >
@@ -304,6 +319,7 @@ function Container({
   camera,
   fboA,
   fboB,
+  fboSize,
   readBufferIndex,
   displayTextureRef,
 }: {
@@ -313,6 +329,7 @@ function Container({
   camera: THREE.CubeCamera
   fboA: CubeRenderTarget
   fboB: CubeRenderTarget
+  fboSize: number
   readBufferIndex: React.MutableRefObject<number>
   displayTextureRef: React.MutableRefObject<THREE.CubeTexture>
 }) {
@@ -321,6 +338,11 @@ function Container({
 
   // A ref, not a body-level `let`: a re-render must not restart a finite `frames` (#2884)
   const count = React.useRef(0)
+  // An explicit resolution change invalidates the old texture contents, even
+  // when a finite capture has finished. Start a new capture at the new size.
+  React.useLayoutEffect(() => {
+    count.current = 0
+  }, [fboSize])
   useFrame(
     (state) => {
       if (frames === Infinity || count.current < frames) {
