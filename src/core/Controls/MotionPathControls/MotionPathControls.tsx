@@ -173,8 +173,8 @@ export const MotionPathControls = /* @__PURE__ */ React.forwardRef<MotionPathRef
 
     React.useLayoutEffect(() => {
       // When offset changes, normalise pos to avoid overshoot spinning
-      pos.current = repeat(pos.current, 1)
-    }, [offset])
+      pos.current = loop ? repeat(pos.current, 1) : clamp(pos.current, 0, 1)
+    }, [offset, loop])
 
     const vec = React.useMemo(() => new THREE.Vector3(), [])
 
@@ -187,7 +187,8 @@ export const MotionPathControls = /* @__PURE__ */ React.forwardRef<MotionPathRef
       if (path.getCurveLengths().length > 0) {
         path.getPointAt(state.offset, state.point)
         path.getTangentAt(state.offset, state.tangent).normalize()
-        path.getPointAt(repeat(pos.current - (lastOffset - state.offset), 1), state.next)
+        const nextOffset = pos.current - (lastOffset - state.offset)
+        path.getPointAt(loop ? repeat(nextOffset, 1) : clamp(nextOffset, 0, 1), state.next)
         const target = object?.current instanceof THREE.Object3D ? object.current : camera
         target.position.copy(state.point)
 

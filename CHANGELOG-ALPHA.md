@@ -502,6 +502,12 @@ needs a stencil buffer as well (`gl={{ stencil: true }}`).
 
 ### Bug Fixes
 
+#### Clamp non-looping path endpoints
+
+Non-looping paths keep offset one at the endpoint and clamp the look-ahead sample rather than wrapping.
+
+**Files changed:** `src/core/Controls/MotionPathControls/MotionPathControls.tsx`, `test/browser/MotionPathControls.test.tsx`
+
 #### `Outlines` from the root entry is the WebGPU implementation (#2803, #2818)
 
 The root and `/experimental` entries exported the GLSL `Outlines`, a `ShaderMaterial` that the
