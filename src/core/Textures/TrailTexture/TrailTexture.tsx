@@ -105,13 +105,13 @@ class TrailTextureImpl {
     this.clear()
 
     // age points
-    this.trail.forEach((point, i) => {
+    let retained = 0
+    for (const point of this.trail) {
       point.age += delta * 1000
-      // remove old
-      if (point.age > this.maxAge) {
-        this.trail.splice(i, 1)
-      }
-    })
+      // Compact in place so expiring neighboring samples cannot be skipped.
+      if (point.age <= this.maxAge) this.trail[retained++] = point
+    }
+    this.trail.length = retained
 
     // reset force when empty (when smoothing)
     if (!this.trail.length) this.force = 0
