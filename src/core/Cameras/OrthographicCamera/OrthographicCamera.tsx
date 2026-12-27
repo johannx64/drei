@@ -77,6 +77,13 @@ export const OrthographicCamera: ForwardRefComponent<OrthographicCameraProps, Or
       // A ref, not a body-level `let`: a re-render must not reset the count, or `frames={1}`
       // would film again every time the parent re-renders (same as CubeCamera).
       const countRef = React.useRef(0)
+      React.useLayoutEffect(() => {
+        const reset = () => {
+          countRef.current = 0
+        }
+        fbo.addEventListener('dispose', reset)
+        return () => fbo.removeEventListener('dispose', reset)
+      }, [fbo])
       let oldEnvMap: THREE.Color | THREE.Texture | null = null
       let oldRenderTarget: THREE.RenderTarget | null = null
       const functional = isFunction(children)

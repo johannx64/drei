@@ -502,6 +502,12 @@ needs a stencil buffer as well (`gl={{ stencil: true }}`).
 
 ### Bug Fixes
 
+#### Refresh finite captures after render-target disposal
+
+Perspective and Orthographic finite capture budgets reset on render-target disposal/resizing instead of leaving the reallocated target unrendered.
+
+**Files changed:** `src/core/Cameras/PerspectiveCamera/PerspectiveCamera.tsx`, `src/core/Cameras/OrthographicCamera/OrthographicCamera.tsx`, `test/browser/CameraCaptureResolution.test.tsx`
+
 #### `Outlines` from the root entry is the WebGPU implementation (#2803, #2818)
 
 The root and `/experimental` entries exported the GLSL `Outlines`, a `ShaderMaterial` that the
