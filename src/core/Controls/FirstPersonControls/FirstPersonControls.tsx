@@ -27,7 +27,12 @@ export const FirstPersonControls: ForwardRefComponent<FirstPersonControlsProps, 
       const get = useThree((state) => state.get)
       const set = useThree((state) => state.set)
       const explDomElement = (domElement || events.connected || renderer.domElement) as HTMLElement
-      const [controls] = React.useState(() => new FirstPersonControlImpl(camera, explDomElement))
+      const controls = React.useMemo(() => new FirstPersonControlImpl(camera), [camera])
+
+      React.useEffect(() => {
+        controls.connect(explDomElement)
+        return () => void controls.dispose()
+      }, [controls, explDomElement])
 
       React.useEffect(() => {
         if (makeDefault) {
