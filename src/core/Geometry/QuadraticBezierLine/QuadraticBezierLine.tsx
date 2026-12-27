@@ -73,10 +73,10 @@ export const QuadraticBezierLine: ForwardRefComponent<QuadraticBezierLineProps, 
         end: Vector3 | [number, number, number],
         mid: Vector3 | [number, number, number]
       ) => {
-        const points = getPoints(start, end, mid)
+        const points = getPoints(start, end, mid, segments)
         if (ref.current.geometry) ref.current.geometry.setPositions(points.map((p) => p.toArray()).flat())
       }
-    }, [])
+    }, [getPoints, segments])
 
     const points = React.useMemo(() => getPoints(start, end, mid, segments), [start, end, mid, segments])
     return <LineComp ref={ref} points={points} {...rest} />
