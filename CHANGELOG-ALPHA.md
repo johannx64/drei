@@ -502,6 +502,12 @@ needs a stencil buffer as well (`gl={{ stencil: true }}`).
 
 ### Bug Fixes
 
+#### Order LOD levels by absolute distance
+
+LOD levels preserve their child-to-distance association while being sorted according to Three.js LOD distance ordering.
+
+**Files changed:** `src/core/Geometry/Detailed/Detailed.tsx`, `test/browser/Detailed.test.tsx`
+
 #### `Outlines` from the root entry is the WebGPU implementation (#2803, #2818)
 
 The root and `/experimental` entries exported the GLSL `Outlines`, a `ShaderMaterial` that the

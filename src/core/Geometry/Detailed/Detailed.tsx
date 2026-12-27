@@ -30,7 +30,10 @@ export const Detailed: ForwardRefComponent<DetailedProps, LOD> = /* @__PURE__ */
     React.useLayoutEffect(() => {
       const { current: lod } = lodRef
       lod.levels.length = 0
-      lod.children.forEach((object, index) => lod.levels.push({ object, hysteresis, distance: distances[index] }))
+      lod.children.forEach((object, index) =>
+        lod.levels.push({ object, hysteresis, distance: Math.abs(distances[index]) })
+      )
+      lod.levels.sort((a, b) => a.distance - b.distance)
     })
     useFrame((state) => lodRef.current?.update(state.camera))
     return (
