@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Group } from '#three'
+import { Group, Quaternion } from '#three'
 import { ThreeElements } from '@react-three/fiber'
 import { useFrame } from '@react-three/fiber/extension'
 import { ForwardRefComponent } from '../../../utils/ts-utils'
@@ -24,11 +24,18 @@ export const ScreenSpace: ForwardRefComponent<ScreenSpaceProps, Group> = /* @__P
   ScreenSpaceProps
 >(({ children, depth = -1, ...rest }, ref) => {
   const localRef = React.useRef<Group>(null!)
+  const parentRotation = React.useMemo(() => new Quaternion(), [])
   React.useImperativeHandle(ref, () => localRef.current, [])
 
   useFrame(({ camera }) => {
-    localRef.current.quaternion.copy(camera.quaternion)
-    localRef.current.position.copy(camera.position)
+    const group = localRef.current
+    camera.getWorldQuaternion(group.quaternion)
+    camera.getWorldPosition(group.position)
+    if (group.parent) {
+      group.parent.worldToLocal(group.position)
+      group.parent.getWorldQuaternion(parentRotation)
+      group.quaternion.premultiply(parentRotation.invert())
+    }
   })
   return (
     <group ref={localRef} {...rest}>

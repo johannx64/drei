@@ -502,6 +502,12 @@ needs a stencil buffer as well (`gl={{ stencil: true }}`).
 
 ### Bug Fixes
 
+#### Account for parent transformations
+
+ScreenSpace tracks the world camera pose and converts it into its own parent''s local space.
+
+**Files changed:** `src/core/UI/ScreenSpace/ScreenSpace.tsx`, `test/browser/ScreenSpace.test.tsx`
+
 #### `Outlines` from the root entry is the WebGPU implementation (#2803, #2818)
 
 The root and `/experimental` entries exported the GLSL `Outlines`, a `ShaderMaterial` that the
