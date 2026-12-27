@@ -502,6 +502,12 @@ needs a stencil buffer as well (`gl={{ stencil: true }}`).
 
 ### Bug Fixes
 
+#### Avoid infinite alignment on empty bounds
+
+Empty bounds now measure zero dimensions so directional alignment remains finite.
+
+**Files changed:** `src/core/Staging/Center/Center.tsx`, `test/browser/Center.test.tsx`
+
 #### `Outlines` from the root entry is the WebGPU implementation (#2803, #2818)
 
 The root and `/experimental` entries exported the GLSL `Outlines`, a `ShaderMaterial` that the

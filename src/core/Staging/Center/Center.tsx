@@ -97,9 +97,7 @@ export const Center: ForwardRefComponent<CenterProps, Group> = /* @__PURE__ */ R
     React.useLayoutEffect(() => {
       outer.current.matrixWorld.identity()
       box3.setFromObject(object ?? inner.current, precise)
-      const width = box3.max.x - box3.min.x
-      const height = box3.max.y - box3.min.y
-      const depth = box3.max.z - box3.min.z
+      const { x: width, y: height, z: depth } = box3.getSize(new Vector3())
       box3.getCenter(center)
       box3.getBoundingSphere(sphere)
       const vAlign = top ? height / 2 : bottom ? -height / 2 : 0
