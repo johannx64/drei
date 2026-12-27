@@ -94,18 +94,19 @@ export const RoundedBoxGeometry: ForwardRefComponent<RoundedBoxGeometryProps, Ex
     },
     ref
   ) {
-    const shape = React.useMemo(() => createShape(width, height, radius), [width, height, radius])
+    const clampedRadius = Math.max(0, Math.min(radius, width / 2, height / 2, depth / 2))
+    const shape = React.useMemo(() => createShape(width, height, clampedRadius), [width, height, clampedRadius])
     const params = React.useMemo(
       () => ({
-        depth: depth - radius * 2,
+        depth: depth - clampedRadius * 2,
         bevelEnabled: true,
         bevelSegments: bevelSegments * 2,
         steps,
-        bevelSize: radius - eps,
-        bevelThickness: radius,
+        bevelSize: clampedRadius - eps,
+        bevelThickness: clampedRadius,
         curveSegments: smoothness,
       }),
-      [depth, radius, smoothness, bevelSegments, steps]
+      [depth, clampedRadius, smoothness, bevelSegments, steps]
     )
     const geomRef = React.useRef<ExtrudeGeometry>(null!)
 

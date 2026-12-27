@@ -502,6 +502,12 @@ needs a stencil buffer as well (`gl={{ stencil: true }}`).
 
 ### Bug Fixes
 
+#### Constrain bevel radius to the requested box dimensions
+
+The effective rounding radius is limited by the shortest box dimension, preventing negative extrusion depth and oversized output.
+
+**Files changed:** `src/core/Geometry/RoundedBox/RoundedBox.tsx`, `test/browser/RoundedBox.test.tsx`
+
 #### `Outlines` from the root entry is the WebGPU implementation (#2803, #2818)
 
 The root and `/experimental` entries exported the GLSL `Outlines`, a `ShaderMaterial` that the
