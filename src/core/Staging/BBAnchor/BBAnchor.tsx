@@ -39,14 +39,17 @@ export const BBAnchor = ({ anchor, ...props }: BBAnchorProps) => {
 
   useFrame(() => {
     if (parentRef.current) {
+      parentRef.current.updateWorldMatrix(true, false)
       boundingBox.setFromObject(parentRef.current)
       boundingBox.getSize(boundingBoxSize)
 
-      ref.current.position.set(
-        parentRef.current.position.x + (boundingBoxSize.x * (Array.isArray(anchor) ? anchor[0] : anchor.x)) / 2,
-        parentRef.current.position.y + (boundingBoxSize.y * (Array.isArray(anchor) ? anchor[1] : anchor.y)) / 2,
-        parentRef.current.position.z + (boundingBoxSize.z * (Array.isArray(anchor) ? anchor[2] : anchor.z)) / 2
-      )
+      const position = ref.current.position
+      if (boundingBox.isEmpty()) parentRef.current.getWorldPosition(position)
+      else boundingBox.getCenter(position)
+      position.x += (boundingBoxSize.x * (Array.isArray(anchor) ? anchor[0] : anchor.x)) / 2
+      position.y += (boundingBoxSize.y * (Array.isArray(anchor) ? anchor[1] : anchor.y)) / 2
+      position.z += (boundingBoxSize.z * (Array.isArray(anchor) ? anchor[2] : anchor.z)) / 2
+      ref.current.parent?.worldToLocal(position)
     }
   })
 

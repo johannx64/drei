@@ -502,6 +502,12 @@ needs a stencil buffer as well (`gl={{ stencil: true }}`).
 
 ### Bug Fixes
 
+#### Account for bounding-box center and parent transforms
+
+Bounding-box anchors use the real world-space box center and corner, converted into the sibling parent''s local space.
+
+**Files changed:** `src/core/Staging/BBAnchor/BBAnchor.tsx`, `test/browser/BBAnchor.test.tsx`
+
 #### `Outlines` from the root entry is the WebGPU implementation (#2803, #2818)
 
 The root and `/experimental` entries exported the GLSL `Outlines`, a `ShaderMaterial` that the
