@@ -76,14 +76,17 @@ export function PresentationControls({
 
   React.useEffect(() => {
     if (global && cursor && enabled) {
+      const rendererElement = renderer.domElement
+      const originalCursor = explDomElement.style.cursor
+      const originalRendererCursor = rendererElement.style.cursor
       explDomElement.style.cursor = 'grab'
-      renderer.domElement.style.cursor = ''
+      if (rendererElement !== explDomElement) rendererElement.style.cursor = ''
       return () => {
-        explDomElement.style.cursor = 'default'
-        renderer.domElement.style.cursor = 'default'
+        explDomElement.style.cursor = originalCursor
+        if (rendererElement !== explDomElement) rendererElement.style.cursor = originalRendererCursor
       }
     }
-  }, [global, cursor, explDomElement, enabled])
+  }, [global, cursor, explDomElement, enabled, renderer])
 
   const [animation] = React.useState({ scale: 1, rotation: rInitial, damping })
   const ref = React.useRef<THREE.Group>(null!)

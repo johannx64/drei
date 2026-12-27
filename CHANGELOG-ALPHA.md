@@ -502,6 +502,12 @@ needs a stencil buffer as well (`gl={{ stencil: true }}`).
 
 ### Bug Fixes
 
+#### Show and restore global cursor styles
+
+Global presentation controls no longer clear their own grab cursor when using the renderer canvas and restore both previous cursor styles.
+
+**Files changed:** `src/core/Controls/PresentationControls/PresentationControls.tsx`, `test/browser/PresentationControls.test.tsx`
+
 #### `Outlines` from the root entry is the WebGPU implementation (#2803, #2818)
 
 The root and `/experimental` entries exported the GLSL `Outlines`, a `ShaderMaterial` that the
